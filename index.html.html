@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1d2b">
+<title>瓦愛鯉｜一場花了八年的研究</title>
+<style>
+:root{--ink:#eaf3f5;--muted:#a9c0c9;--gold:#e6c78b;--deep:#081722;--panel:rgba(13,37,51,.78);--line:rgba(230,199,139,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:"Noto Serif TC","Songti TC",serif;line-height:1.9;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 15%,rgba(46,105,125,.32),transparent 55%),linear-gradient(180deg,#0b2130 0%,#081722 55%,#06111a 100%);z-index:-2}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#d8e9ec 1px,transparent 1px);background-size:47px 47px;z-index:-1}
+a{color:inherit}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 22px;position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;width:min(72vw,650px);aspect-ratio:1;border:1px solid rgba(230,199,139,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(230,199,139,.025),0 0 0 80px rgba(230,199,139,.02);z-index:-1}
+.kicker{letter-spacing:.35em;color:var(--gold);font-size:.78rem}
+h1{font-size:clamp(3.2rem,10vw,7.5rem);letter-spacing:.12em;line-height:1.15;margin:18px 0 12px;font-weight:500}
+.subtitle{font-size:clamp(1rem,2.5vw,1.3rem);color:#c4d6dc;letter-spacing:.12em}
+.scroll{position:absolute;bottom:28px;color:var(--muted);font-size:.75rem;letter-spacing:.25em}
+.scroll:after{content:"";display:block;width:1px;height:38px;background:var(--gold);margin:12px auto 0;opacity:.7}
+main{width:min(900px,calc(100% - 40px));margin:auto}
+section{padding:100px 0;border-top:1px solid rgba(230,199,139,.14)}
+.eyebrow{font-size:.75rem;color:var(--gold);letter-spacing:.28em;text-transform:uppercase}
+h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:500;line-height:1.35;margin:10px 0 28px}
+p{color:#c8d8dd;font-size:1.05rem;margin:0 0 1.15em}
+.lead{font-size:clamp(1.15rem,2.8vw,1.4rem);color:#e6eff0}
+.names{display:flex;justify-content:center;gap:clamp(28px,9vw,100px);margin:50px 0 20px;flex-wrap:wrap}
+.name{min-width:120px;text-align:center}
+.name strong{display:block;font-size:2rem;color:var(--gold);font-weight:500;letter-spacing:.12em}
+.name span{font-size:.8rem;color:var(--muted);letter-spacing:.2em}
+.timeline{position:relative;margin:48px 0 0;padding-left:30px}
+.timeline:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),rgba(230,199,139,.08))}
+.event{position:relative;padding:0 0 38px 22px}
+.event:before{content:"";position:absolute;left:-29px;top:11px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 15px rgba(230,199,139,.5)}
+.year{font-size:.8rem;color:var(--gold);letter-spacing:.2em}
+.event h3{font-size:1.25rem;font-weight:500;margin:2px 0 8px}
+.event p{margin:0;max-width:650px}
+.quote{margin:45px 0;padding:28px clamp(22px,5vw,48px);border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(230,199,139,.08),transparent);font-size:1.2rem;color:#f0e5cf}
+.specimen{margin:48px auto 0;max-width:680px;padding:28px;border:1px solid var(--line);background:var(--panel);border-radius:4px;text-align:center}
+.fish{width:min(100%,520px);margin:0 auto 8px;display:block;filter:drop-shadow(0 10px 28px rgba(80,170,190,.18))}
+.scientific{color:var(--gold);font-size:.8rem;letter-spacing:.22em}
+.big-name{font-size:clamp(2.7rem,9vw,5.2rem);letter-spacing:.14em;margin:8px 0;color:#f2dcae}
+.reveal-wrap{text-align:center;margin-top:30px}
+button{font:inherit;color:#102431;background:var(--gold);border:0;padding:13px 28px;letter-spacing:.12em;cursor:pointer;transition:transform .2s,background .2s}
+button:hover{transform:translateY(-2px);background:#f2dcae}
+#secret{max-height:0;overflow:hidden;opacity:0;transition:max-height .8s ease,opacity .8s ease;margin-top:0}
+#secret.show{max-height:500px;opacity:1;margin-top:28px}
+.mail{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:34px 0}
+.mail div{padding:18px 8px;border:1px solid rgba(230,199,139,.24);background:rgba(255,255,255,.025);text-align:center}
+.mail b{display:block;font-size:2rem;color:var(--gold);font-weight:500}
+.mail span{font-size:.8rem;color:var(--muted)}
+.code-reveal{max-width:520px;margin:36px auto 28px;text-align:center}
+.code-trigger{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;min-height:112px;padding:22px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--gold);transition:all .65s ease}
+.code-horizontal{font-family:Georgia,serif;font-size:clamp(2.5rem,8vw,4.2rem);letter-spacing:.12em;line-height:1.2;transition:all .65s ease}
+.code-hint{font-size:.75rem;letter-spacing:.12em;color:var(--muted);transition:opacity .3s ease}
+.code-vertical{display:flex;flex-direction:column;align-items:center;gap:0;max-height:0;overflow:hidden;opacity:0;transform:translateY(-12px);transition:max-height .9s ease,opacity .6s ease,transform .6s ease;margin:0 auto}
+.code-line{display:flex;align-items:center;justify-content:flex-start;gap:28px;width:min(270px,85%);min-height:58px;padding:8px 18px;border-bottom:1px solid rgba(230,199,139,.16);opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.code-line b{width:54px;text-align:center;font-family:Georgia,serif;font-size:1.8rem;font-weight:500;color:var(--gold);letter-spacing:.08em}
+.code-line span{font-size:1rem;color:#d5e2e4;letter-spacing:.06em}
+.code-caption{max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:.85rem;transition:opacity .6s ease,max-height .6s ease;margin:0}
+.code-reveal.open .code-trigger{min-height:74px;background:rgba(230,199,139,.07)}
+.code-reveal.open .code-horizontal{font-size:1.25rem;letter-spacing:.35em}
+.code-reveal.open .code-hint{opacity:0;height:0}
+.code-reveal.open .code-vertical{max-height:390px;opacity:1;transform:translateY(0);margin:22px auto 8px}
+.code-reveal.open .code-line{opacity:1;transform:translateY(0)}
+.code-reveal.open .code-line:nth-child(1){transition-delay:.15s}
+.code-reveal.open .code-line:nth-child(2){transition-delay:.55s}
+.code-reveal.open .code-line:nth-child(3){transition-delay:.95s}
+.code-reveal.open .code-line:nth-child(4){transition-delay:1.35s}
+.code-reveal.open .code-line:nth-child(5){transition-delay:1.75s}
+.code-reveal.open .code-caption{max-height:70px;opacity:1;transition-delay:2.1s;margin:18px 0 0}
+.code-reveal.open .code-trigger{cursor:pointer}
+
+.design-note{max-width:680px;margin:28px auto 0;padding:25px 28px;border:1px solid rgba(230,199,139,.2);background:rgba(255,255,255,.025)}
+.design-note h3{font-weight:500;font-size:1.35rem;margin:8px 0 14px;color:#f0e5cf}
+.design-note p{font-size:.96rem;margin-bottom:12px}
+.science-note{margin-top:30px;padding:16px 20px;border-left:1px solid var(--gold);background:rgba(255,255,255,.025);font-size:.85rem;color:#9eb4bc}
+.fish{animation:fishDrift 7s ease-in-out infinite}
+@keyframes fishDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.final{padding:110px 0 130px;text-align:center}
+.final p{max-width:650px;margin:0 auto 1.2em}
+.signature{color:var(--gold);letter-spacing:.18em;margin-top:38px}
+footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spacing:.15em;border-top:1px solid rgba(230,199,139,.12)}
+@media(max-width:520px){section{padding:75px 0}.mail{grid-template-columns:repeat(2,1fr)}.specimen{padding:18px}.names{gap:30px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <div class="kicker">FIELD NOTES · AN UNFINISHED SPECIES</div>
+    <h1>WA鯉</h1>
+    <div class="subtitle">一場跨越八年、一次中斷，最後才被看見的相遇。</div>
+  </div>
+  <div class="scroll">向下閱讀這段研究紀錄</div>
+</header>
+
+<main>
+<section>
+  <div class="eyebrow">01 / THE RESEARCHERS</div>
+  <h2>兩位研究者，與一條沒有人命名的魚</h2>
+  <p class="lead">在遠離城市的山谷深處，有一座被群山與霧氣包圍的湖。當地人說，湖底住著一條從不肯完整現身的鯉魚。</p>
+  <p>牠沒有被正式記錄，也沒有名字。有人說曾在黎明前看見一抹銀色，有人說在水草間瞥見過紅色的光；但每一次目擊都太短暫，短到無法確認那究竟是不是同一條魚。</p>
+  <p>瓦薛與愛絲金第一次聽見這個傳聞時，原本只打算進行一季的觀察。他們帶著相機、水下感測器、測量工具與厚厚的紀錄本來到湖邊，沒想到這一待，就是好幾年。</p>
+  <p>他們逐漸發現，牠似乎只在特定的水況與光線下活動。牠不常靠近岸邊，也不會因為餌料出現就輕易現身。偶爾，湖底的泥沙會突然翻起，水草像被什麼輕輕推開；等他們架好設備，水面卻又恢復平靜。</p>
+  <div class="names">
+    <div class="name"><strong>瓦薛</strong><span>研究者 A</span></div>
+    <div class="name"><strong>愛絲金</strong><span>研究者 B</span></div>
+  </div>
+  <p style="text-align:center;color:var(--muted)">他們決定，再多等一下。</p>
+</section>
+
+<section>
+  <div class="eyebrow">02 / EIGHT YEARS</div>
+  <h2>漫長的等待，並不總是順利</h2>
+  <div class="timeline">
+    <div class="event"><div class="year">第 1 年 · 初次抵達</div><h3>只有一瞬間的銀光</h3><p>他們在湖邊架設攝影設備，記錄水溫、風向、光線與水位。第一季只拍到一段模糊的魚影，尾鰭在畫面邊緣一閃而過。那張照片被放大、沖洗、重新比對了無數次，仍然看不清牠的全貌。</p></div>
+    <div class="event"><div class="year">第 2 年 · 線索</div><h3>水底留下的痕跡</h3><p>他們開始注意到湖底泥沙偶爾會形成一條彎曲的痕跡，水草也會在沒有風的時候輕輕晃動。瓦薛負責整理影像，愛絲金則把每次觀察的時間、天氣與水位標記在地圖上。兩人試著拼出牠的活動範圍。</p></div>
+    <div class="event"><div class="year">第 3 年 · 第一次失望</div><h3>鏡頭拍到的，總是空水面</h3><p>他們增加了水下攝影機，也調整了觀察位置。設備拍到過幾次水流變化，卻始終沒有清楚影像。每次回收記憶卡，都像拆開一封不知道會不會有答案的信。</p></div>
+    <div class="event"><div class="year">第 4 年 · 重新理解</div><h3>不是牠不在，而是他們還不懂</h3><p>他們重新整理前幾年的紀錄，發現零星目擊似乎集中在晨昏，以及水位變化較明顯的時期。於是他們不再只追著魚跑，而是開始觀察整座湖：水草、淺灘、溫度、光線，還有季節交替時水面細微的變化。</p></div>
+    <div class="event"><div class="year">第 5－6 年 · 漫長空白</div><h3>其他人陸續離開</h3><p>新的研究計畫不斷出現，能投入這座湖的人卻越來越少。曾經一起追蹤的團隊陸續撤走，有人認為這只是普通鯉魚留下的錯覺，也有人認為再投入時間沒有意義。瓦薛與愛絲金的紀錄本越寫越厚，能確認的影像卻仍然少得可憐。</p></div>
+    <div class="event"><div class="year">第 7 年 · 放棄的邊緣</div><h3>最後一次整理器材</h3><p>那一年，他們坐在湖邊，把設備一件件清點。兩人都知道，這項研究可能永遠不會有結果。愛絲金看著多年來的觀察圖，瓦薛則翻著最初那張模糊的尾鰭照片。他們沒有說出口，但都曾想過：是不是該到此為止了？</p></div>
+    <div class="event"><div class="year">第 8 年 · 極寒</div><h3>湖面結冰，研究也停了下來</h3><p>一場異常嚴酷的寒流襲來，湖邊的道路被冰雪覆蓋，原本安排好的觀察全部取消。其中一位研究者在一次外出勘查時受了傷，必須離開現場休養。另一位研究者收起器材，將紀錄本封存。這次停下來，不是因為不想找了，而是終於必須先照顧好自己。</p></div>
+    <div class="event"><div class="year">第 9 年 · 一年多以後</div><h3>回到那座熟悉的湖</h3><p>休養與等待超過一年，兩人終於再次回到湖邊。舊木樁還在，觀察站留下的痕跡也還在。湖水看起來和以前沒有兩樣，但他們已經不是當年剛抵達的研究者了。他們帶回的不只是器材，還有八年累積下來、終於能讀懂湖泊的經驗。</p></div>
+    <div class="event"><div class="year">重返現場 · 發現之日</div><h3>這一次，牠沒有消失</h3><p>在一次清晨觀察中，淺水區的水草緩緩分開，一條完整的魚影從霧中游出。牠沒有急著逃走，而是在鏡頭前停留了足夠長的時間。瓦薛與愛絲金終於看清牠的頭部、背鰭、側線、鱗片與尾部花紋。八年來那些零碎的線索，在那一刻終於連成完整的形狀。</p></div>
+  </div>
+  <div class="quote">有些珍貴的相遇，不是因為牠容易被找到，而是因為有人始終願意等待。</div>
+  <p>那一年多的空白，後來成了整份研究裡最特別的一頁。他們曾以為，只要不停下來，就一定能更接近答案；直到真正被迫停下，才明白有些事情不能靠勉強完成。湖沒有因為他們離開而消失，線索也沒有因為時間經過而失去意義。</p>
+  <p>重新出發後，他們改變了方法：不再試圖逼迫牠現身，而是耐心等待適合的水況，讓觀察回到牠原本的生活節奏。這一次，他們終於看見了完整的牠。</p>
+</section>
+
+<section>
+  <div class="eyebrow">03 / THE DISCOVERY</div>
+  <h2>終於，牠完整地現身了</h2>
+  <p>他們沒有急著歡呼。兩人先確認攝影設備是否正常，再同步記錄水溫、時間、水位與魚體特徵。這不是一張模糊的剪影，而是一份能夠反覆檢視的完整紀錄。</p>
+  <p>短暫而謹慎地完成觀察與測量後，他們將牠放回原本的水域。回到研究站，兩人把影像一格一格放大，確認牠身上獨特的背部鱗列、銀藍色底色，以及側腹若隱若現的暖紅色斑紋。那些特徵，正是他們多年來一直想確認的答案。</p>
+  <p>他們在紀錄本的最後一頁寫下：<em>「終於，不再只是傳聞。我們看見牠了。」</em></p>
+  <div class="specimen">
+    <svg class="fish" viewBox="0 0 640 300" role="img" aria-label="一條優雅的幻想鯉魚插畫">
+      <defs>
+        <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3dfb4"/><stop offset=".45" stop-color="#9ac6c9"/><stop offset="1" stop-color="#477f91"/></linearGradient>
+        <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9c98e" stop-opacity=".9"/><stop offset="1" stop-color="#6ba3b1" stop-opacity=".25"/></linearGradient>
+      </defs>
+      <path d="M155 148 C90 83 49 66 25 58 C48 105 48 185 25 236 C75 214 119 191 165 170" fill="url(#fin)" stroke="#d6c091" stroke-width="2"/>
+      <path d="M125 150 C184 83 337 70 467 119 C512 136 536 151 553 159 C511 180 479 207 425 218 C296 246 174 215 125 165Z" fill="url(#body)" stroke="#e7d4a8" stroke-width="3"/>
+      <path d="M236 91 Q295 29 370 93 Q305 77 236 91Z" fill="url(#fin)" stroke="#d6c091" stroke-width="2"/>
+      <path d="M260 215 Q317 270 397 215 Q330 234 260 215Z" fill="url(#fin)" stroke="#d6c091" stroke-width="2"/>
+      <path d="M435 126 Q470 93 493 125 Q468 137 435 126Z" fill="url(#fin)" stroke="#d6c091" stroke-width="2"/>
+      <path d="M435 204 Q466 233 492 203 Q467 191 435 204Z" fill="url(#fin)" stroke="#d6c091" stroke-width="2"/>
+      <path d="M550 158 Q580 145 596 158 Q581 174 550 162" fill="none" stroke="#e7d4a8" stroke-width="3"/>
+      <circle cx="485" cy="143" r="6" fill="#102431"/><circle cx="487" cy="141" r="2" fill="#fff"/>
+      <path d="M194 112 Q210 151 194 193 M227 101 Q246 151 228 211 M265 91 Q283 151 265 220 M305 87 Q324 151 306 226 M348 91 Q367 151 349 225 M390 101 Q407 151 391 219" fill="none" stroke="#5d8c92" stroke-opacity=".5" stroke-width="2"/>
+      <path d="M505 155 Q525 151 540 158" fill="none" stroke="#315d6b" stroke-width="2"/>
+    </svg>
+    <div class="scientific">NEWLY NAMED SPECIMEN</div>
+    <div class="big-name">WA鯉</div>
+    <p style="margin:0">以兩位研究者名字的首字母命名</p>
+  </div>
+  <div class="design-note">
+    <div class="eyebrow">SPECIMEN DESIGN / VISUAL IDENTITY</div>
+    <h3>牠的模樣，為什麼這樣設計？</h3>
+    <p>這條 WA 鯉不是照搬某一種現成錦鯉，而是以幾種真實錦鯉的特徵作為靈感：像秋翠（Shusui）一樣，背脊有一列清楚的深色鏡鱗；像淺黃（Asagi）一樣，身體帶著安靜的藍灰色網紋；再加上銀鱗（Ginrin）般的細碎反光，以及少量像晚霞一樣的橘紅色。</p>
+    <p>因此牠遠看是冷色、安靜的，靠近才會發現鱗片裡藏著一點暖色。這個反差也很適合故事：漫長等待像深藍的湖水，而最後出現的那一抹紅，是終於被看見的心意。</p>
+  </div>
+  <div class="reveal-wrap">
+    <button id="revealBtn" type="button" aria-expanded="false">揭開命名背後的意思</button>
+    <div id="secret">
+      <div class="big-name" style="font-size:clamp(2rem,7vw,3.5rem)">WA = 我愛妳</div>
+      <p>這不只是一個物種的名字，也是兩個名字相遇後，才有的答案。</p>
+    </div>
+  </div>
+  <p class="science-note">研究檔案註：故事中的「WA鯉」是兩位研究者為這條魚取的紀念性暫名。若要在現實中正式發表為新物種，仍須完成既有物種比對、可診斷特徵描述、模式標本指定與正式學術出版；這也讓「命名」成為一件更慎重的事。</p>
+</section>
+
+<section>
+  <div class="eyebrow">04 / A PRIVATE CODE</div>
+  <h2>還有一份，藏在信箱裡的研究筆記</h2>
+  <p>有一組字母與數字，一直被藏在我的信箱名稱裡。它看起來只是帳號，對我來說卻是一句很長、很認真的話。</p>
+  <div class="code-reveal" id="codeReveal">
+    <button class="code-trigger" id="codeTrigger" type="button" aria-expanded="false">
+      <span class="code-horizontal">flyree140</span>
+      <span class="code-hint">點擊，解開這組藏起來的密碼</span>
+    </button>
+    <div class="code-vertical" aria-live="polite">
+      <div class="code-line"><b>f</b><span>forever</span></div>
+      <div class="code-line"><b>l</b><span>love</span></div>
+      <div class="code-line"><b>y</b><span>you</span></div>
+      <div class="code-line"><b>ree</b><span>魚</span></div>
+      <div class="code-line"><b>140</b><span>妳的名字</span></div>
+    </div>
+    <p class="code-caption">一開始，它只是一組信箱帳號。點開後，才知道每個字都有自己的意思。</p>
+  </div>
+  <p>「ree」，既是「魚」也是「Free」希望妳自由自在，開開心心。</p>
+</section>
+
+<section class="final">
+  <div class="eyebrow">05 / THE MESSAGE</div>
+  <h2>這份研究，想交給妳來命名</h2>
+  <p class="lead">瓦薛與愛絲金花了八年，才等到那條難得現身的鯉魚。</p>
+  <p>而我想說的是：謝謝妳出現在我的世界裡。這個故事裡的鯉魚，也許只是想把一句話藏得浪漫一點——</p>
+  <h2 style="color:var(--gold);letter-spacing:.12em;margin:32px 0">WA鯉：我愛妳。</h2>
+  <p>八年裡，他們曾經看過無數次空蕩蕩的湖面，也曾經以為答案不會再出現。可是當那條魚終於游到眼前，他們才知道，原來那些沒有結果的日子，也一直是故事的一部分。</p>
+  <p>我想把這條魚和這個名字送給妳。它記錄的不只是兩位研究者找到一條稀有鯉魚的過程，也藏著我想對妳說、卻一直想用特別方式表達的心意。</p>
+  <p>也許她不是其他有名的鯉魚，但她是特別又重要的鯉魚。</p>
+  <p>如果妳願意，我希望這不只是研究紀錄的結尾，而是我們故事的一個開始。</p>
+  <div class="signature">— 瓦薛・愛絲金（薛金）</div>
+</section>
+</main>
+<footer>FIELD RESEARCH ARCHIVE · WA CARP · FOREVER LOVE YOU</footer>
+<script>
+const btn=document.getElementById('revealBtn');
+const secret=document.getElementById('secret');
+btn.addEventListener('click',()=>{
+  const opened=secret.classList.toggle('show');
+  btn.setAttribute('aria-expanded',String(opened));
+  btn.textContent=opened?'收起這個秘密':'揭開命名背後的意思';
+});
+const codeTrigger=document.getElementById('codeTrigger');
+const codeReveal=document.getElementById('codeReveal');
+codeTrigger.addEventListener('click',()=>{
+  const opened=codeReveal.classList.toggle('open');
+  codeTrigger.setAttribute('aria-expanded',String(opened));
+  codeTrigger.querySelector('.code-hint').textContent=opened?'密碼已逐步解開 · 再點一次收起':'點擊，解開這組藏起來的密碼';
+});
+</script>
+</body>
+</html>
