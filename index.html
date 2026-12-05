@@ -73,6 +73,39 @@ button:hover{transform:translateY(-2px);background:#f2dcae}
 .code-reveal.open .code-caption{max-height:70px;opacity:1;transition-delay:2.1s;margin:18px 0 0}
 .code-reveal.open .code-trigger{cursor:pointer}
 
+
+/* 全頁鯉魚動畫：魚不受卡片或區塊裁切 */
+#waReveal{border:0;background:transparent;padding:16px 24px;min-height:120px;overflow:visible;cursor:pointer}
+#waReveal .swim-word{font-size:clamp(4rem,13vw,8rem);gap:.08em}
+#waReveal .swim-word span,.code-horizontal span{display:inline-block;transition:transform 1.7s cubic-bezier(.18,.72,.2,1),opacity 1.4s ease,filter 1.4s ease}
+#waReveal.swept .swim-word span:nth-child(1){transform:translateX(-.42em) rotate(-8deg);opacity:.3}
+#waReveal.swept .swim-word span:nth-child(2){transform:translateX(.1em) translateY(-.12em);opacity:.5}
+#waReveal.swept .swim-word span:nth-child(3){transform:translateX(.48em) rotate(8deg);opacity:.3}
+#codeTrigger{overflow:visible}
+#codeTrigger .code-horizontal{display:flex;justify-content:center;gap:.015em}
+#codeReveal.open .code-horizontal span:nth-child(odd){transform:translateX(-.34em) translateY(-.08em);opacity:.34}
+#codeReveal.open .code-horizontal span:nth-child(even){transform:translateX(.34em) translateY(.08em);opacity:.34}
+#codeReveal.open .code-vertical{max-height:440px}
+#codeReveal.open .code-line:nth-child(1){transition-delay:.35s}
+#codeReveal.open .code-line:nth-child(2){transition-delay:.75s}
+#codeReveal.open .code-line:nth-child(3){transition-delay:1.15s}
+#codeReveal.open .code-line:nth-child(4){transition-delay:1.55s}
+#codeReveal.open .code-line:nth-child(5){transition-delay:1.95s}
+#carp-swim-layer{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:visible;opacity:0;transition:opacity .5s ease}
+#carp-swim-layer.active{opacity:1}
+#carp-swim{position:absolute;width:clamp(150px,24vw,260px);height:auto;left:0;top:0;overflow:visible;filter:drop-shadow(0 12px 24px rgba(177,126,230,.28)) drop-shadow(0 0 12px rgba(239,220,255,.2));transform-origin:50% 50%;will-change:transform}
+#carp-swim .fish-body{transform-origin:50% 50%;animation:body-wave 1.25s ease-in-out infinite}
+#carp-swim .tail{transform-origin:34px 70px;animation:tail-wave .48s ease-in-out infinite alternate}
+#carp-swim .fin{transform-origin:center;animation:fin-wave .8s ease-in-out infinite alternate}
+#carp-swim .gill{animation:gill-breathe 1.5s ease-in-out infinite}
+#carp-swim .scale-glint{animation:glint 2.4s ease-in-out infinite alternate}
+@keyframes body-wave{0%,100%{transform:skewY(-1deg) scaleX(1)}50%{transform:skewY(2deg) scaleX(.985)}}
+@keyframes tail-wave{from{transform:rotate(-17deg)}to{transform:rotate(18deg)}}
+@keyframes fin-wave{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes gill-breathe{0%,100%{opacity:.45}50%{opacity:.85}}
+@keyframes glint{from{opacity:.22}to{opacity:.78}}
+@media(max-width:600px){#carp-swim{width:clamp(118px,34vw,180px)}#waReveal .swim-word{font-size:clamp(3.5rem,17vw,5.5rem)}}
+@media(prefers-reduced-motion:reduce){#carp-swim{display:none!important}#waReveal .swim-word span,.code-horizontal span,.code-line{transition:none!important}}
 .design-note{max-width:680px;margin:28px auto 0;padding:25px 28px;border:1px solid rgba(230,199,139,.2);background:rgba(255,255,255,.025)}
 .design-note h3{font-weight:500;font-size:1.35rem;margin:8px 0 14px;color:#f0e5cf}
 .design-note p{font-size:.96rem;margin-bottom:12px}
@@ -84,13 +117,78 @@ button:hover{transform:translateY(-2px);background:#f2dcae}
 .signature{color:var(--gold);letter-spacing:.18em;margin-top:38px}
 footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spacing:.15em;border-top:1px solid rgba(230,199,139,.12)}
 @media(max-width:520px){section{padding:75px 0}.mail{grid-template-columns:repeat(2,1fr)}.specimen{padding:18px}.names{gap:30px}}
+
+/* 無框文字與全頁由上而下的鯉魚游動 */
+.sweep-title{display:flex;justify-content:center;align-items:center;gap:.035em;margin:20px auto 8px;padding:0;border:0;background:none;box-shadow:none;font-weight:500;line-height:1.1;color:#f2dcae;letter-spacing:.12em;width:max-content;max-width:100%;}
+.wa-title{font-size:clamp(4rem,11vw,7.5rem)}
+.fly-title{font-family:Georgia,serif;font-size:clamp(2.5rem,8vw,4.5rem);color:var(--gold);letter-spacing:.1em;white-space:nowrap}
+.sweep-title span{display:inline-block;will-change:transform,opacity;transition:transform 1.25s cubic-bezier(.16,.78,.18,1),opacity 1s ease,filter 1s ease;text-shadow:0 0 22px rgba(191,151,230,.12)}
+.sweep-title.swept span{opacity:.48;filter:blur(.25px)}
+.wa-title.swept span:nth-child(1){transform:translateX(-.58em) rotate(-9deg)}
+.wa-title.swept span:nth-child(2){transform:translateY(-.18em) scale(1.06)}
+.wa-title.swept span:nth-child(3){transform:translateX(.58em) rotate(9deg)}
+.fly-title.swept span:nth-child(odd){transform:translateX(-.42em) translateY(-.12em) rotate(-5deg)}
+.fly-title.swept span:nth-child(even){transform:translateX(.42em) translateY(.12em) rotate(5deg)}
+.revealed-meaning{max-height:0;opacity:0;overflow:hidden;margin:0 auto;color:#d9c8ef;text-align:center;letter-spacing:.12em;font-size:clamp(.9rem,2vw,1.08rem);transition:max-height 1.1s ease,opacity 1s ease,margin .8s ease;}
+.revealed-meaning.show{max-height:90px;opacity:1;margin:22px auto 0}
+#carp-swim-layer{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:visible;opacity:0;transition:opacity .35s ease}
+#carp-swim-layer.active{opacity:1}
+#carp-swim{position:absolute;width:clamp(145px,22vw,235px);height:auto;left:0;top:0;overflow:visible;filter:drop-shadow(0 12px 25px rgba(177,126,230,.3)) drop-shadow(0 0 14px rgba(239,220,255,.25));transform-origin:50% 50%;will-change:transform}
+#carp-swim .fish-body{transform-origin:50% 50%;animation:body-wave 1.15s ease-in-out infinite}
+#carp-swim .tail{transform-origin:48px 78px;animation:tail-wave .38s ease-in-out infinite alternate}
+#carp-swim .fin{transform-origin:center;animation:fin-wave .72s ease-in-out infinite alternate}
+#carp-swim .gill{animation:gill-breathe 1.35s ease-in-out infinite}
+#carp-swim .scale-glint{animation:glint 2s ease-in-out infinite alternate}
+@keyframes body-wave{0%,100%{transform:skewY(-1.5deg) scaleX(1)}50%{transform:skewY(2deg) scaleX(.975)}}
+@keyframes tail-wave{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes fin-wave{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+@keyframes gill-breathe{0%,100%{opacity:.35}50%{opacity:.9}}
+@keyframes glint{from{opacity:.2}to{opacity:.8}}
+.code-vertical{display:flex;flex-direction:column;align-items:center;gap:0;max-height:0;opacity:0;overflow:hidden;transform:translateY(-10px);margin:0 auto;transition:max-height 1.2s ease,opacity .8s ease,transform .8s ease,margin .8s ease}
+.code-reveal.open .code-vertical{max-height:390px;opacity:1;transform:translateY(0);margin:24px auto 8px}
+.code-line{display:flex;align-items:center;justify-content:flex-start;gap:28px;width:min(270px,85%);min-height:54px;padding:7px 18px;border-bottom:1px solid rgba(230,199,139,.16);opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.code-reveal.open .code-line{opacity:1;transform:translateY(0)}
+.code-reveal.open .code-line:nth-child(1){transition-delay:.1s}.code-reveal.open .code-line:nth-child(2){transition-delay:.42s}.code-reveal.open .code-line:nth-child(3){transition-delay:.74s}.code-reveal.open .code-line:nth-child(4){transition-delay:1.06s}.code-reveal.open .code-line:nth-child(5){transition-delay:1.38s}
+.code-line b{width:54px;text-align:center;font-family:Georgia,serif;font-size:1.7rem;font-weight:500;color:var(--gold)}
+.code-line span{font-size:1rem;color:#d5e2e4;letter-spacing:.06em}
+.code-caption{max-height:0;opacity:0;overflow:hidden;color:var(--muted);font-size:.85rem;text-align:center;transition:max-height .8s ease,opacity .8s ease;margin:0}
+.code-reveal.open .code-caption{max-height:70px;opacity:1;margin:16px 0 0;transition-delay:1.55s}
+@media(max-width:600px){.fly-title{font-size:clamp(2rem,8vw,3.4rem);letter-spacing:.045em}#carp-swim{width:clamp(112px,34vw,170px)}}
+@media(prefers-reduced-motion:reduce){#carp-swim{display:none!important}.sweep-title span,.code-line{transition:none!important}}
+
 </style>
 </head>
 <body>
+<div id="carp-swim-layer" aria-hidden="true">
+<svg id="carp-swim" viewBox="0 0 300 160">
+ <defs>
+  <linearGradient id="carpPearl" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fffaff"/><stop offset=".34" stop-color="#e8dcfa"/><stop offset=".68" stop-color="#9b69d1"/><stop offset="1" stop-color="#f8f1ff"/></linearGradient>
+  <linearGradient id="carpFin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#b58add" stop-opacity=".8"/><stop offset="1" stop-color="#6d43a7" stop-opacity=".25"/></linearGradient>
+  <radialGradient id="carpSpot"><stop stop-color="#fff"/><stop offset=".72" stop-color="#c7a5eb"/><stop offset="1" stop-color="#8654c1"/></radialGradient>
+ </defs>
+ <g class="tail"><path d="M48 78 C20 43 7 25 2 8 C31 19 53 40 67 67 C52 92 28 124 4 143 C10 111 25 91 48 78Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".9" stroke-width="2.2"/><path d="M22 27 Q43 54 53 75 M20 130 Q43 101 55 81" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></g>
+ <g class="fish-body">
+  <path class="fin" d="M112 47 Q132 5 180 17 Q162 39 145 58Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".8" stroke-width="1.8"/>
+  <path d="M114 104 Q137 150 184 136 Q161 113 145 96Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>
+  <path d="M47 77 C69 34 133 24 210 48 C247 60 271 74 287 81 C261 94 237 112 196 121 C124 137 68 118 47 86Z" fill="url(#carpPearl)" stroke="#fff" stroke-width="2.5"/>
+  <path d="M75 55 C91 39 110 40 121 56 C135 74 113 88 96 80 C83 75 68 68 75 55Z" fill="url(#carpSpot)" opacity=".95"/>
+  <path d="M139 43 C159 35 177 47 173 65 C169 83 145 85 135 72 C126 61 128 49 139 43Z" fill="#9b67d1" opacity=".8"/>
+  <path d="M185 91 C201 78 223 84 225 99 C227 113 206 119 192 110Z" fill="#fff" opacity=".92"/>
+  <path d="M104 96 C119 85 135 91 135 105 C134 117 118 122 107 114Z" fill="#fff" opacity=".9"/>
+  <path d="M237 63 Q255 58 269 75 Q256 90 236 88 Q224 77 237 63Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>
+  <path d="M85 50 Q103 62 91 79 M112 42 Q132 63 117 91 M145 39 Q163 64 147 104 M178 43 Q195 68 181 112 M210 53 Q224 74 211 105" fill="none" stroke="#8050b4" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M260 81 Q273 76 287 81" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="263" cy="70" r="4.5" fill="#332044"/><circle cx="264" cy="69" r="1.5" fill="#fff"/>
+  <path class="gill" d="M238 58 Q225 78 240 99" fill="none" stroke="#8554b8" stroke-width="2.2" opacity=".65"/>
+  <g class="scale-glint" fill="#fff"><circle cx="154" cy="56" r="2.2"/><circle cx="169" cy="92" r="1.7"/><circle cx="199" cy="69" r="2"/><circle cx="121" cy="101" r="1.6"/><circle cx="220" cy="91" r="1.5"/></g>
+ </g>
+</svg></div>
+
 <header class="hero">
   <div>
     <div class="kicker">FIELD NOTES · AN UNFINISHED SPECIES</div>
-    <h1>WA鯉</h1>
+    <h1 class="sweep-title wa-title" id="waTitle" aria-label="WA鯉"><span>W</span><span>A</span><span>鯉</span></h1>
+    <p class="revealed-meaning wa-meaning" id="waMeaning">W.A. —— 兩個名字相遇，才有了這個名字。</p>
     <div class="subtitle">一份值得珍藏的研究故事。</div>
   </div>
   <div class="scroll">向下閱讀這段研究紀錄</div>
@@ -163,13 +261,7 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
     <p>這條 WA 鯉不是照搬某一種現成錦鯉，而是以幾種真實錦鯉的特徵作為靈感：像秋翠（Shusui）一樣，背脊有一列清楚的深色鏡鱗；像淺黃（Asagi）一樣，身體帶著安靜的藍灰色網紋；再加上銀鱗（Ginrin）般的細碎反光，以及少量像晚霞一樣的橘紅色。</p>
     <p>因此牠遠看是冷色、安靜的，靠近才會發現鱗片裡藏著一點暖色。這個反差也很適合故事：漫長等待像深藍的湖水，而最後出現的那一抹紅，是終於被看見的心意。</p>
   </div>
-  <div class="reveal-wrap">
-    <button id="revealBtn" type="button" aria-expanded="false">揭開命名背後的意思</button>
-    <div id="secret">
-      <div class="big-name" style="font-size:clamp(2rem,7vw,3.5rem)">WA鯉 = 我愛妳</div>
-      <p>這不只是一個物種的名字，也是兩個名字相遇後，才有的答案。</p>
-    </div>
-  </div>
+
   <p class="science-note">研究檔案註：故事中的「WA鯉」是兩位研究者為這條魚取的紀念性暫名。若要在現實中正式發表為新物種，仍須完成既有物種比對、可診斷特徵描述、模式標本指定與正式學術出版；這也讓「命名」成為一件更慎重的事。</p>
 </section>
 
@@ -178,18 +270,17 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
   <h2>還有一份，藏在信箱裡的研究筆記</h2>
   <p>有一組字母與數字，一直被藏在我的信箱名稱裡。它看起來只是帳號，對我來說卻是一句很長、很認真的話。</p>
   <div class="code-reveal" id="codeReveal">
-    <button class="code-trigger" id="codeTrigger" type="button" aria-expanded="false">
-      <span class="code-horizontal">flyree140</span>
-      <span class="code-hint">點擊，解開這組藏起來的密碼</span>
-    </button>
-    <div class="code-vertical" aria-live="polite">
+    <h3 class="sweep-title fly-title" id="flyTitle" aria-label="FLYREE140">
+      <span>F</span><span>L</span><span>Y</span><span>R</span><span>E</span><span>E</span><span>1</span><span>4</span><span>0</span>
+    </h3>
+    <div class="code-vertical" id="flyMeaning" aria-live="polite">
       <div class="code-line"><b>f</b><span>forever</span></div>
       <div class="code-line"><b>l</b><span>love</span></div>
       <div class="code-line"><b>y</b><span>you</span></div>
       <div class="code-line"><b>ree</b><span>魚</span></div>
       <div class="code-line"><b>140</b><span>妳的名字</span></div>
     </div>
-    <p class="code-caption">一開始，它只是一組信箱帳號。點開後，才知道每個字都有自己的意思。</p>
+    <p class="code-caption" id="flyCaption">每個字母，都藏著一點想慢慢告訴妳的心意。</p>
   </div>
   <p>「ree」，既是「魚」也是「Free」希望妳自由自在，開開心心。</p>
 </section>
@@ -209,20 +300,88 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
 </main>
 <footer>FIELD RESEARCH ARCHIVE · WA CARP · FOREVER LOVE YOU</footer>
 <script>
-const btn=document.getElementById('revealBtn');
-const secret=document.getElementById('secret');
-btn.addEventListener('click',()=>{
-  const opened=secret.classList.toggle('show');
-  btn.setAttribute('aria-expanded',String(opened));
-  btn.textContent=opened?'收起這個秘密':'揭開命名背後的意思';
-});
-const codeTrigger=document.getElementById('codeTrigger');
-const codeReveal=document.getElementById('codeReveal');
-codeTrigger.addEventListener('click',()=>{
-  const opened=codeReveal.classList.toggle('open');
-  codeTrigger.setAttribute('aria-expanded',String(opened));
-  codeTrigger.querySelector('.code-hint').textContent=opened?'密碼已逐步解開 · 再點一次收起':'點擊，解開這組藏起來的密碼';
-});
+(() => {
+  const layer = document.getElementById('carp-swim-layer');
+  const fish = document.getElementById('carp-swim');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!layer || !fish || reduced) {
+    document.getElementById('waMeaning')?.classList.add('show');
+    document.getElementById('codeReveal')?.classList.add('open');
+    return;
+  }
+
+  let running = false;
+  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+
+  async function fishPass(target, onCross) {
+    if (running || !target) return;
+    running = true;
+    const rect = target.getBoundingClientRect();
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const fishW = Math.min(235, Math.max(112, vw * (vw < 600 ? .34 : .22)));
+    fish.style.width = fishW + 'px';
+    const fishH = fishW * .533;
+    const targetY = Math.max(fishH * .55, Math.min(vh - fishH * .55, rect.top + rect.height / 2));
+    const targetX = Math.max(8, Math.min(vw - fishW - 8, rect.left + rect.width/2 - fishW/2));
+    const startX = Math.max(8, Math.min(vw - fishW - 8, targetX - vw*.10));
+    const endX = Math.max(8, Math.min(vw - fishW - 8, targetX + vw*.08));
+    const start = performance.now();
+    const duration = 4300;
+    layer.classList.add('active');
+
+    await new Promise(resolve => {
+      function frame(now) {
+        const raw = Math.min(1, (now-start)/duration);
+        const t = ease(raw);
+        const y = -fishH + (targetY + fishH*.55)*t;
+        const x = startX + (endX-startX)*t + Math.sin(t*Math.PI*3)*Math.min(32,vw*.055);
+        const angle = 90 + Math.sin(t*Math.PI*3)*8;
+        const wiggle = Math.sin(now/105)*2.4;
+        fish.style.transform = `translate3d(${x}px,${y}px,0) rotate(${angle+wiggle}deg)`;
+        if (raw > .74 && !fishPass.crossed) {
+          fishPass.crossed = true;
+          target.classList.add('swept');
+          onCross?.();
+        }
+        if (raw < 1) requestAnimationFrame(frame);
+        else resolve();
+      }
+      fishPass.crossed = false;
+      requestAnimationFrame(frame);
+    });
+    await sleep(450);
+    layer.classList.remove('active');
+    await sleep(450);
+    fish.style.transform = 'translate3d(-500px,-500px,0)';
+    running = false;
+  }
+
+  const waTitle = document.getElementById('waTitle');
+  const waMeaning = document.getElementById('waMeaning');
+  let waPlayed = false;
+  const playWA = async () => {
+    if (waPlayed) return;
+    waPlayed = true;
+    await fishPass(waTitle, () => waMeaning.classList.add('show'));
+  };
+  // 首頁載入後自然游過 WA鯉，不需要按鈕。
+  window.addEventListener('load', () => setTimeout(playWA, 900), {once:true});
+
+  const flyTitle = document.getElementById('flyTitle');
+  const codeReveal = document.getElementById('codeReveal');
+  let flyPlayed = false;
+  const flyObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && !flyPlayed && !running) {
+        flyPlayed = true;
+        flyObserver.disconnect();
+        fishPass(flyTitle, () => codeReveal.classList.add('open'));
+      }
+    }
+  }, {threshold: .35});
+  if (flyTitle) flyObserver.observe(flyTitle);
+})();
 </script>
 </body>
 </html>
