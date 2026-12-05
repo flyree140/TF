@@ -26,7 +26,7 @@ section{padding:100px 0;border-top:1px solid rgba(230,199,139,.14)}
 h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:500;line-height:1.35;margin:10px 0 28px}
 p{color:#c8d8dd;font-size:1.05rem;margin:0 0 1.15em}
 .lead{font-size:clamp(1.15rem,2.8vw,1.4rem);color:#e6eff0}
-.names{display:flex;justify-content:center;gap:clamp(28px,9vw,100px);margin:50px 0 20px;flex-wrap:wrap}
+.names{font-size:.20re;display:flex;justify-content:center;gap:clamp(28px,9vw,100px);margin:50px 0 20px;flex-wrap:wrap}
 .name{min-width:120px;text-align:center}
 .name strong{display:block;font-size:2rem;color:var(--gold);font-weight:500;letter-spacing:.12em}
 .name span{font-size:.8rem;color:var(--muted);letter-spacing:.2em}
@@ -156,39 +156,43 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
 @media(max-width:600px){.fly-title{font-size:clamp(2rem,8vw,3.4rem);letter-spacing:.045em}#carp-swim{width:clamp(112px,34vw,170px)}}
 @media(prefers-reduced-motion:reduce){#carp-swim{display:none!important}.sweep-title span,.code-line{transition:none!important}}
 
+
+/* Reveal sequence: no framing around either keyword; only the final controls are buttons. */
+.name span{color:var(--gold)!important}
+.name strong{color:var(--gold)!important}
+.wa-specimen-meaning{max-height:0;opacity:0;overflow:hidden;margin:0 auto;color:var(--gold);font-size:clamp(1.1rem,3vw,1.45rem);letter-spacing:.12em;transition:max-height .8s ease,opacity .8s ease,margin .8s ease}
+.wa-specimen-meaning.visible{max-height:70px;opacity:1;margin:12px auto 4px}
+.code-reveal{border:0!important;background:transparent!important;padding:0!important}
+.code-vertical{max-height:0;opacity:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;transition:max-height .9s ease,opacity .7s ease;margin:0 auto}
+.code-vertical.visible{max-height:260px;opacity:1;margin:20px auto 8px}
+.code-line{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.code-vertical.visible .code-line{opacity:1;transform:translateY(0)}
+.code-vertical.visible .code-line:nth-child(2){transition-delay:.25s}
+.code-vertical.visible .code-line:nth-child(3){transition-delay:.5s}
+.fly-title.swept span{opacity:.55}
+#carp-swim-layer{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:visible;opacity:0;transition:opacity .5s ease}
+#carp-swim-layer.active{opacity:1}
+#swimmingKoi{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 10px 18px rgba(80,170,190,.28))}
+.koi-push-char{display:inline-block;position:relative;will-change:transform}
+.reveal-controls{width:min(760px,calc(100% - 40px));margin:30px auto 55px;padding:28px 20px;text-align:center;border-top:1px solid rgba(230,199,139,.2);border-bottom:1px solid rgba(230,199,139,.2)}
+.reveal-controls>p:first-child{color:#e8d8b6;letter-spacing:.06em}
+.reveal-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px 0 10px}
+.reveal-actions button{min-width:150px}
+.reveal-actions button:disabled{opacity:.65;cursor:default;transform:none}
+.reveal-actions .restore-button{color:var(--gold);background:transparent;border:1px solid rgba(230,199,139,.55)}
+.restore-hint{font-size:.78rem!important;color:var(--muted)!important;margin:8px 0 0!important}
+@media(max-width:520px){.reveal-actions button{width:100%}.specimen{overflow:visible}}
+@media(prefers-reduced-motion:reduce){#swimmingKoi{display:none!important}.koi-push-char{transform:none!important}}
+
 </style>
 </head>
 <body>
-<div id="carp-swim-layer" aria-hidden="true">
-<svg id="carp-swim" viewBox="0 0 300 160">
- <defs>
-  <linearGradient id="carpPearl" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fffaff"/><stop offset=".34" stop-color="#e8dcfa"/><stop offset=".68" stop-color="#9b69d1"/><stop offset="1" stop-color="#f8f1ff"/></linearGradient>
-  <linearGradient id="carpFin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#b58add" stop-opacity=".8"/><stop offset="1" stop-color="#6d43a7" stop-opacity=".25"/></linearGradient>
-  <radialGradient id="carpSpot"><stop stop-color="#fff"/><stop offset=".72" stop-color="#c7a5eb"/><stop offset="1" stop-color="#8654c1"/></radialGradient>
- </defs>
- <g class="tail"><path d="M48 78 C20 43 7 25 2 8 C31 19 53 40 67 67 C52 92 28 124 4 143 C10 111 25 91 48 78Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".9" stroke-width="2.2"/><path d="M22 27 Q43 54 53 75 M20 130 Q43 101 55 81" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></g>
- <g class="fish-body">
-  <path class="fin" d="M112 47 Q132 5 180 17 Q162 39 145 58Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".8" stroke-width="1.8"/>
-  <path d="M114 104 Q137 150 184 136 Q161 113 145 96Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>
-  <path d="M47 77 C69 34 133 24 210 48 C247 60 271 74 287 81 C261 94 237 112 196 121 C124 137 68 118 47 86Z" fill="url(#carpPearl)" stroke="#fff" stroke-width="2.5"/>
-  <path d="M75 55 C91 39 110 40 121 56 C135 74 113 88 96 80 C83 75 68 68 75 55Z" fill="url(#carpSpot)" opacity=".95"/>
-  <path d="M139 43 C159 35 177 47 173 65 C169 83 145 85 135 72 C126 61 128 49 139 43Z" fill="#9b67d1" opacity=".8"/>
-  <path d="M185 91 C201 78 223 84 225 99 C227 113 206 119 192 110Z" fill="#fff" opacity=".92"/>
-  <path d="M104 96 C119 85 135 91 135 105 C134 117 118 122 107 114Z" fill="#fff" opacity=".9"/>
-  <path d="M237 63 Q255 58 269 75 Q256 90 236 88 Q224 77 237 63Z" fill="url(#carpFin)" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>
-  <path d="M85 50 Q103 62 91 79 M112 42 Q132 63 117 91 M145 39 Q163 64 147 104 M178 43 Q195 68 181 112 M210 53 Q224 74 211 105" fill="none" stroke="#8050b4" stroke-opacity=".45" stroke-width="2"/>
-  <path d="M260 81 Q273 76 287 81" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="263" cy="70" r="4.5" fill="#332044"/><circle cx="264" cy="69" r="1.5" fill="#fff"/>
-  <path class="gill" d="M238 58 Q225 78 240 99" fill="none" stroke="#8554b8" stroke-width="2.2" opacity=".65"/>
-  <g class="scale-glint" fill="#fff"><circle cx="154" cy="56" r="2.2"/><circle cx="169" cy="92" r="1.7"/><circle cx="199" cy="69" r="2"/><circle cx="121" cy="101" r="1.6"/><circle cx="220" cy="91" r="1.5"/></g>
- </g>
-</svg></div>
-
+<div id="carp-swim-layer" aria-hidden="true"></div>
 <header class="hero">
+<div id="top"></div>
   <div>
     <div class="kicker">FIELD NOTES · AN UNFINISHED SPECIES</div>
     <h1 class="sweep-title wa-title" id="waTitle" aria-label="WA鯉"><span>W</span><span>A</span><span>鯉</span></h1>
-    <p class="revealed-meaning wa-meaning" id="waMeaning">W.A. —— 兩個名字相遇，才有了這個名字。</p>
     <div class="subtitle">一份值得珍藏的研究故事。</div>
   </div>
   <div class="scroll">向下閱讀這段研究紀錄</div>
@@ -252,7 +256,8 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
       <path d="M505 155 Q525 151 540 158" fill="none" stroke="#315d6b" stroke-width="2"/>
     </svg>
     <div class="scientific">NEWLY NAMED SPECIMEN</div>
-    <div class="big-name">WA鯉</div>
+    <div class="big-name" id="specimenWa">WA鯉</div>
+    <p class="wa-specimen-meaning" id="waSpecimenMeaning" aria-live="polite">WA鯉 = 我愛妳</p>
     <p style="margin:0">以兩位研究者名字的首字母命名</p>
   </div>
   <div class="design-note">
@@ -298,89 +303,171 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
   <div class="signature">— 瓦薛・愛絲金（薛金）</div>
 </section>
 </main>
+<div class="reveal-controls" id="revealControls">
+  <p>故事讀完了，再按下揭示含意，讓鯉魚帶你找到藏起來的訊息。</p>
+  <div class="reveal-actions">
+    <button type="button" id="startReveal"><a href="#top">揭示含意</a></button>
+    <button type="button" class="restore-button" id="restorePage">一鍵復原</button>
+  </div>
+  <p class="restore-hint">復原會重新載入原始狀態，所有揭示與文字位移都會重置。</p>
+</div>
 <footer>FIELD RESEARCH ARCHIVE · WA CARP · FOREVER LOVE YOU</footer>
 <script>
 (() => {
-  const layer = document.getElementById('carp-swim-layer');
-  const fish = document.getElementById('carp-swim');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!layer || !fish || reduced) {
-    document.getElementById('waMeaning')?.classList.add('show');
-    document.getElementById('codeReveal')?.classList.add('open');
-    return;
-  }
-
-  let running = false;
-  const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
-
-  async function fishPass(target, onCross) {
-    if (running || !target) return;
-    running = true;
-    const rect = target.getBoundingClientRect();
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const fishW = Math.min(235, Math.max(112, vw * (vw < 600 ? .34 : .22)));
-    fish.style.width = fishW + 'px';
-    const fishH = fishW * .533;
-    const targetY = Math.max(fishH * .55, Math.min(vh - fishH * .55, rect.top + rect.height / 2));
-    const targetX = Math.max(8, Math.min(vw - fishW - 8, rect.left + rect.width/2 - fishW/2));
-    const startX = Math.max(8, Math.min(vw - fishW - 8, targetX - vw*.10));
-    const endX = Math.max(8, Math.min(vw - fishW - 8, targetX + vw*.08));
-    const start = performance.now();
-    const duration = 4300;
-    layer.classList.add('active');
-
-    await new Promise(resolve => {
-      function frame(now) {
-        const raw = Math.min(1, (now-start)/duration);
-        const t = ease(raw);
-        const y = -fishH + (targetY + fishH*.55)*t;
-        const x = startX + (endX-startX)*t + Math.sin(t*Math.PI*3)*Math.min(32,vw*.055);
-        const angle = 90 + Math.sin(t*Math.PI*3)*8;
-        const wiggle = Math.sin(now/105)*2.4;
-        fish.style.transform = `translate3d(${x}px,${y}px,0) rotate(${angle+wiggle}deg)`;
-        if (raw > .74 && !fishPass.crossed) {
-          fishPass.crossed = true;
-          target.classList.add('swept');
-          onCross?.();
-        }
-        if (raw < 1) requestAnimationFrame(frame);
-        else resolve();
-      }
-      fishPass.crossed = false;
-      requestAnimationFrame(frame);
-    });
-    await sleep(450);
-    layer.classList.remove('active');
-    await sleep(450);
-    fish.style.transform = 'translate3d(-500px,-500px,0)';
-    running = false;
-  }
-
-  const waTitle = document.getElementById('waTitle');
-  const waMeaning = document.getElementById('waMeaning');
-  let waPlayed = false;
-  const playWA = async () => {
-    if (waPlayed) return;
-    waPlayed = true;
-    await fishPass(waTitle, () => waMeaning.classList.add('show'));
-  };
-  // 首頁載入後自然游過 WA鯉，不需要按鈕。
-  window.addEventListener('load', () => setTimeout(playWA, 900), {once:true});
-
+  const startButton = document.getElementById('startReveal');
+  const restoreButton = document.getElementById('restorePage');
   const flyTitle = document.getElementById('flyTitle');
-  const codeReveal = document.getElementById('codeReveal');
-  let flyPlayed = false;
-  const flyObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && !flyPlayed && !running) {
-        flyPlayed = true;
-        flyObserver.disconnect();
-        fishPass(flyTitle, () => codeReveal.classList.add('open'));
+  const flyMeaning = document.getElementById('flyMeaning');
+  const waTarget = document.getElementById('specimenWa');
+  const waMeaning = document.getElementById('waSpecimenMeaning');
+  const layer = document.getElementById('carp-swim-layer');
+  const specimenFish = document.querySelector('.specimen svg.fish');
+
+  if (!startButton || !restoreButton || !layer || !specimenFish) return;
+
+  // Use the exact original illustrated koi from the specimen catalogue, not the former purple fish.
+  const fish = specimenFish.cloneNode(true);
+  fish.removeAttribute('class');
+  fish.id = 'swimmingKoi';
+  fish.setAttribute('aria-hidden', 'true');
+  layer.appendChild(fish);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let started = false;
+  let raf = 0;
+  let lastTime = 0;
+  let elapsed = 0;
+  let y = -220;
+  let flyRevealed = false;
+  let waRevealed = false;
+  let chars = [];
+
+  // Wrap ordinary text into movable characters so the koi can gently part the writing.
+  function prepareText() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const parent = node.parentElement;
+      if (!parent || !node.nodeValue.trim()) continue;
+      if (parent.closest('script, style, svg, button, .reveal-controls, .carp-swim-ignore')) continue;
+      nodes.push(node);
+    }
+    for (const node of nodes) {
+      const frag = document.createDocumentFragment();
+      for (const ch of node.nodeValue) {
+        const span = document.createElement('span');
+        span.className = 'koi-push-char';
+        span.textContent = ch;
+        if (/\s/.test(ch)) span.style.whiteSpace = 'pre';
+        frag.appendChild(span);
+        chars.push({el: span, dx: 0, dy: 0});
+      }
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+
+  function revealFly() {
+    if (flyRevealed) return;
+    flyRevealed = true;
+    flyTitle?.classList.add('swept');
+    flyMeaning?.classList.add('visible');
+    document.getElementById('codeReveal')?.classList.add('open');
+  }
+
+  function revealWa() {
+    if (waRevealed) return;
+    waRevealed = true;
+    waTarget?.classList.add('swept');
+    waMeaning?.classList.add('visible');
+  }
+
+  function fishFrame(now) {
+    if (!started) return;
+    if (!lastTime) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.04);
+    lastTime = now;
+    elapsed += dt;
+
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const fishW = Math.min(300, Math.max(150, vw * (vw < 600 ? .48 : .32)));
+    const fishH = fishW * (300 / 640);
+    fish.style.width = fishW + 'px';
+    fish.style.height = 'auto';
+
+    // SVG 順時針旋轉 90 度後，魚身高度約等於原本的寬度。
+    y += 52 * dt;
+    if (y > vh + fishW) y = -fishW;
+    const sway = Math.sin(elapsed * 1.1) * Math.min(85, vw * .12);
+    const x = vw * .5 - fishW * .5 + sway;
+    const cssY = y + (fishW - fishH) / 2;
+    fish.style.transform = `translate3d(${x}px, ${cssY}px, 0) rotate(90deg)`;
+
+    const centerX = x + fishW / 2;
+    const fishRect = {
+      left: centerX - fishH / 2,
+      right: centerX + fishH / 2,
+      top: y,
+      bottom: y + fishW
+    };
+    const fishCX = (fishRect.left + fishRect.right) / 2;
+    const fishCY = (fishRect.top + fishRect.bottom) / 2;
+    const pushRadius = Math.max(95, fishW * .55);
+
+    // Push nearby characters aside. Their offsets accumulate and are never reset while the page is active.
+    for (const item of chars) {
+      const r = item.el.getBoundingClientRect();
+      if (!r.width && !r.height) continue;
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const dx = cx - fishCX;
+      const dy = cy - fishCY;
+      const d = Math.hypot(dx, dy);
+      if (d > 0 && d < pushRadius) {
+        const strength = (pushRadius - d) / pushRadius;
+        item.dx = Math.max(-48, Math.min(48, item.dx + dx / d * strength * 1.15));
+        item.dy = Math.max(-34, Math.min(34, item.dy + dy / d * strength * 1.0));
+        item.el.style.transform = `translate3d(${item.dx}px, ${item.dy}px, 0)`;
       }
     }
-  }, {threshold: .35});
-  if (flyTitle) flyObserver.observe(flyTitle);
+
+    // A keyword is revealed only when the fish physically passes across that element.
+    const flyRect = flyTitle?.getBoundingClientRect();
+    if (!flyRevealed && flyRect &&
+        fishRect.left < flyRect.right && fishRect.right > flyRect.left &&
+        fishRect.top < flyRect.bottom && fishRect.bottom > flyRect.top) revealFly();
+
+    const waRect = waTarget?.getBoundingClientRect();
+    if (!waRevealed && waRect &&
+        fishRect.left < waRect.right && fishRect.right > waRect.left &&
+        fishRect.top < waRect.bottom && fishRect.bottom > waRect.top) revealWa();
+
+    raf = requestAnimationFrame(fishFrame);
+  }
+
+  startButton.addEventListener('click', () => {
+    if (started) return;
+    started = true;
+    startButton.disabled = true;
+    startButton.textContent = '鯉魚已啟程';
+    layer.classList.add('active');
+    prepareText();
+    if (reducedMotion.matches) {
+      // Accessible fallback: reveal both meanings without motion.
+      revealFly();
+      revealWa();
+      return;
+    }
+    raf = requestAnimationFrame(fishFrame);
+  });
+
+  restoreButton.addEventListener('click', () => {
+    cancelAnimationFrame(raf);
+    window.location.reload();
+  });
+
+  window.addEventListener('pagehide', () => cancelAnimationFrame(raf), {once:true});
 })();
 </script>
 </body>
