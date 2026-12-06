@@ -189,7 +189,6 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
 <body>
 <div id="carp-swim-layer" aria-hidden="true"></div>
 <header class="hero">
-<div id="top"></div>
   <div>
     <div class="kicker">FIELD NOTES · AN UNFINISHED SPECIES</div>
     <h1 class="sweep-title wa-title" id="waTitle" aria-label="WA鯉"><span>W.</span><span>A.</span><span>鯉</span></h1>
@@ -306,7 +305,8 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
 <div class="reveal-controls" id="revealControls">
   <p>故事讀完了，再按下揭示含意，讓鯉魚帶你找到藏起來的訊息。</p>
   <div class="reveal-actions">
-    <button type="button" id="startReveal"><a href="#top">揭示含意</a></button>
+    <button type="button" id="startReveal" onclick="window.scrollTo({ top: 0, behavior: 'instant' })">揭示含意</button>
+
     <button type="button" class="restore-button" id="restorePage">一鍵復原</button>
   </div>
   <p class="restore-hint">復原會重新載入原始狀態，所有揭示與文字位移都會重置。</p>
