@@ -184,6 +184,40 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
 @media(max-width:520px){.reveal-actions button{width:100%}.specimen{overflow:visible}}
 @media(prefers-reduced-motion:reduce){#swimmingKoi{display:none!important}.koi-push-char{transform:none!important}}
 
+/* ===== 第四部分：魚游過才揭示 ===== */
+
+/* 初始隱藏第四部分內容，但保留版面位置 */
+#privateCodeSection > .eyebrow,
+#privateCodeSection > h2,
+#privateCodeSection > p,
+#privateCodeSection #flyTitle,
+#privateCodeSection #flyMeaning,
+#privateCodeSection #flyCaption {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 2s ease, visibility 2s ease;
+}
+
+/* 魚游過後，先顯示 04 與 FLYREE140 */
+#privateCodeSection.reveal-start > .eyebrow,
+#privateCodeSection.reveal-start > h2,
+#privateCodeSection.reveal-start > p,
+#privateCodeSection.reveal-start #flyTitle {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 含意延遲出現 */
+#privateCodeSection.meaning-start #flyMeaning {
+  visibility: visible;
+  opacity: 1;
+}
+
+#privateCodeSection.meaning-start #flyCaption {
+  visibility: visible;
+  opacity: 1;
+}
+
 </style>
 </head>
 <body>
@@ -270,7 +304,7 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
   <p class="science-note">研究檔案註：故事中的「WA鯉」是兩位研究者為這條魚取的紀念性暫名。若要在現實中正式發表為新物種，仍須完成既有物種比對、可診斷特徵描述、模式標本指定與正式學術出版；這也讓「命名」成為一件更慎重的事。</p>
 </section>
 
-<section>
+<section id="privateCodeSection">
   <div class="eyebrow">04 / A PRIVATE CODE</div>
   <h2>還有一份，藏在信箱裡的研究筆記</h2>
   <p>有一組字母與數字，一直被藏在我的信箱名稱裡。它看起來只是帳號，對我來說卻是一句很長、很認真的話。</p>
@@ -371,9 +405,19 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
   function revealFly() {
     if (flyRevealed) return;
     flyRevealed = true;
+
+    const section = document.getElementById('privateCodeSection');
+
+    // 第一階段：顯示第四部分標題與 FLYREE140
+    section?.classList.add('reveal-start');
     flyTitle?.classList.add('swept');
-    flyMeaning?.classList.add('visible');
-    document.getElementById('codeReveal')?.classList.add('open');
+
+    // 第二階段：等待 4 秒，再逐行顯示含意
+    setTimeout(() => {
+      section?.classList.add('meaning-start');
+      flyMeaning?.classList.add('visible');
+      document.getElementById('codeReveal')?.classList.add('open');
+    }, 4000);
   }
 
   function revealWa() {
@@ -398,7 +442,7 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
     fish.style.height = 'auto';
 
     // SVG 順時針旋轉 90 度後，魚身高度約等於原本的寬度。
-    y += 52 * dt;
+    y += 35 * dt;
     if (y > vh + fishW) y = -fishW;
     const sway = Math.sin(elapsed * 1.1) * Math.min(85, vw * .12);
     const x = vw * .5 - fishW * .5 + sway;
