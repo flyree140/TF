@@ -290,8 +290,7 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
       <path d="M505 155 Q525 151 540 158" fill="none" stroke="#315d6b" stroke-width="2"/>
     </svg>
     <div class="scientific">NEWLY NAMED SPECIMEN</div>
-    <div class="big-name" id="specimenWa">WA鯉</div>
-    <p class="wa-specimen-meaning" id="waSpecimenMeaning" aria-live="polite">WA鯉 = 我愛妳</p>
+    <div class="big-name">WA鯉</div>
     <p style="margin:0">以兩位研究者名字的首字母命名</p>
   </div>
   <div class="design-note">
@@ -317,9 +316,12 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
       <div class="code-line"><b>l</b><span>love</span></div>
       <div class="code-line"><b>y</b><span>you</span></div>
       <div class="code-line"><b>ree</b><span>魚</span></div>
-      <div class="code-line"><b>140</b><span>妳的名字</span></div>
+      <div class="code-line" id="specimenWa"><b>140</b><span>妳的名字</span></div>
     </div>
     <p class="code-caption" id="flyCaption">每個字母，都藏著一點想慢慢告訴妳的心意。</p>
+    <p class="code-caption" id="flyCaption"></p>
+    <p class="code-caption"></p>
+    <p class="wa-specimen-meaning" id="waSpecimenMeaning" aria-live="polite">WA鯉 = 我愛妳</p>
   </div>
   <p>「ree」，既是「魚」也是「Free」希望妳自由自在，開開心心。</p>
 </section>
@@ -426,7 +428,9 @@ footer{text-align:center;padding:25px;color:#718d98;font-size:.75rem;letter-spac
     waTarget?.classList.add('swept');
     waMeaning?.classList.add('visible');
   }
+  
 
+  
   function fishFrame(now) {
     if (!started) return;
     if (!lastTime) lastTime = now;
